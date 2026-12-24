@@ -1,16 +1,71 @@
-import 'package:flutter/material.dart';
+import 'dart:io';
 
-void main() {
-  runApp(const MainApp());
-}
+import 'package:flutter/material.dart';
+import 'package:shorebird_code_push/shorebird_code_push.dart';
+
+void main() => runApp(const MainApp());
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
   @override
+  Widget build(BuildContext context) => const MaterialApp(home: HomePage());
+}
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final _updater = ShorebirdUpdater();
+
+  @override
+  void initState() {
+    super.initState();
+    _checkUpdate();
+  }
+
+  Future<void> _checkUpdate() async {
+    if (!_updater.isAvailable) return; // flutter run walin wada na
+    try {
+      var status = await _updater.checkForUpdate();
+      if (status == UpdateStatus.outdated) {
+        await _updater.update();
+        status = await _updater.checkForUpdate();
+      }
+      if (status == UpdateStatus.restartRequired && mounted) _showMessage();
+    } catch (e) {
+      debugPrint('Update check failed: $e');
+    }
+  }
+
+  void _showMessage() {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Aluth update ekak thiyenawa'),
+        content: const Text('App eka wahala aye open karanna.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Passe'),
+          ),
+          FilledButton(
+            onPressed: () => exit(0),
+            child: const Text('Dan wahanna'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World'))),
+    return const Scaffold(
+      body: Center(child: Text('Hello Worldssssshorebird patch android')),
     );
   }
 }

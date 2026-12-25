@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:shorebird_code_push/shorebird_code_push.dart';
 
+import 'apk_updater.dart';
+
 void main() => runApp(const MainApp());
 
 class MainApp extends StatelessWidget {
@@ -30,6 +32,11 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _checkUpdate() async {
     if (!_updater.isAvailable) return; // flutter run walin wada na
+
+    // 1. Aluth APK ekak thiyenawada (native wenaskam)
+    if (await checkApkUpdate(context)) return;
+
+    // 2. Nathnam Shorebird patch ekak thiyenawada (Dart wenaskam)
     try {
       var status = await _updater.checkForUpdate();
       if (status == UpdateStatus.outdated) {
@@ -64,8 +71,6 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text('Hello Worldssssshorebird patch android')),
-    );
+    return const Scaffold(body: Center(child: Text('Hello World')));
   }
 }

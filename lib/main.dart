@@ -71,6 +71,24 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text('Hello World')));
+    return const Scaffold(
+      backgroundColor: Colors.green,
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.check_circle, size: 120, color: Colors.white),
+            Text(
+              'APK update eka weda!',
+              style: TextStyle(fontSize: 28, color: Colors.white),
+            ),
+            Text(
+              'Version 0.1.2',
+              style: TextStyle(fontSize: 20, color: Colors.white),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

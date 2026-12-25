@@ -5,6 +5,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shorebird_code_push/shorebird_code_push.dart';
 
 import 'apk_updater.dart';
+import 'camera_page.dart';
 import 'windows_updater.dart';
 
 void main() => runApp(const MainApp());
@@ -85,6 +86,8 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    if (Platform.isWindows) return CameraPage(version: _version);
+
     return Scaffold(
       backgroundColor: Colors.green,
       body: Center(

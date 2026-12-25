@@ -1,9 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shorebird_code_push/shorebird_code_push.dart';
 
 import 'apk_updater.dart';
+import 'windows_updater.dart';
 
 void main() => runApp(const MainApp());
 
@@ -23,11 +25,22 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _updater = ShorebirdUpdater();
+  String _version = '';
 
   @override
   void initState() {
     super.initState();
+    _loadVersion();
     _checkUpdate();
+  }
+
+  Future<void> _loadVersion() async {
+    try {
+      final info = await PackageInfo.fromPlatform();
+      if (mounted) setState(() => _version = info.version);
+    } catch (e) {
+      debugPrint('Version read failed: $e');
+    }
   }
 
   Future<void> _checkUpdate() async {
@@ -35,6 +48,7 @@ class _HomePageState extends State<HomePage> {
 
     // 1. Aluth APK ekak thiyenawada (native wenaskam)
     if (await checkApkUpdate(context)) return;
+    if (!mounted || await checkWindowsUpdate(context)) return;
 
     // 2. Nathnam Shorebird patch ekak thiyenawada (Dart wenaskam)
     try {
@@ -71,20 +85,20 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       backgroundColor: Colors.green,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.check_circle, size: 120, color: Colors.white),
-            Text(
-              'APK update eka weda!',
+            const Icon(Icons.check_circle, size: 120, color: Colors.white),
+            const Text(
+              'Hello Rasara',
               style: TextStyle(fontSize: 28, color: Colors.white),
             ),
             Text(
-              'Version 0.1.2',
-              style: TextStyle(fontSize: 20, color: Colors.white),
+              _version.isEmpty ? '' : 'Version $_version',
+              style: const TextStyle(fontSize: 20, color: Colors.white),
             ),
           ],
         ),

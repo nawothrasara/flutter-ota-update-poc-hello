@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  ota_update: ^7.1.0
+  package_info_plus: ^10.2.2
   shorebird_code_push: ^2.0.7
 
 dev_dependencies:
